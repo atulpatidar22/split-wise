@@ -2,7 +2,11 @@
 
 ## Setup
 - Clone the repository in your local machine.
-- Run `rails db:setup`, this will also seed data in the `User` model
+- Copy `config/database.yml.example` to `config/database.yml` and adjust credentials.
+- Run `bundle install` and `yarn install`.
+- Compile packs with `NODE_OPTIONS=--openssl-legacy-provider ./bin/webpack` (needed on Node 17+).
+- Run `rails db:setup`, this will also seed data in the `User` model.
+- Demo login: `demo@example.com` / `password`
 - Run `rails s` to start the server and `rails c` for rails console
 
 ## Requirements
