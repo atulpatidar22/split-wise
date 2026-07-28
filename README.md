@@ -11,7 +11,7 @@
 
 ## Requirements
 
-- Ruby - 4.0.2
+- Ruby - 3.3.10
 - Rails - 8.1.2
 - Git (configured with your Github account)
 - Node - 12.13.1
