@@ -1,0 +1,7 @@
+.friends-list
+  p.friends-list-header FRIENDS
+  - if @friends.blank?
+    p.friend-name.text-muted No friends yet
+  - else
+    - @friends.each do |friend|
+      = link_to friend.display_name, person_path(friend), class: "friend-name"

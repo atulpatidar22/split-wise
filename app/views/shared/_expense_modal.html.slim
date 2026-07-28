@@ -1,0 +1,57 @@
+#expenseModal.modal.fade aria-hidden="true" aria-labelledby="expenseModalLabel" tabindex="-1"
+  .modal-dialog.modal-xl
+    .modal-content
+      = form_with url: expenses_path, scope: :expense, method: :post, local: true, html: { id: "expense-form" } do |f|
+        .modal-header
+          h5#expenseModalLabel.modal-title Add an expense
+          button.btn-close aria-label="Close" data-bs-dismiss="modal" type="button"
+        .modal-body
+          .mb-3
+            = f.label :description, "Description", class: "form-label"
+            = f.text_field :description, class: "form-control", placeholder: "e.g. Dinner", required: true
+          .table-responsive
+            table.table.table-bordered.align-middle#itemized-expense-table
+              thead
+                tr
+                  th Item
+                  th style="width: 110px;" $
+                  - @participants.each do |participant|
+                    th.text-center data-user-id=participant.id = participant.display_name
+                  th style="width: 40px;"
+              tbody#expense-items-body
+                = render "shared/expense_item_row", index: 0, participants: @participants
+              tfoot
+                tr
+                  th Subtotal
+                  th#expense-subtotal $0.00
+                  - @participants.each do |_participant|
+                    th.text-center.person-subtotal $0.00
+                  th
+                tr
+                  th
+                    | + Tax
+                    = f.number_field :tax_percent, class: "form-control form-control-sm d-inline-block ms-2 tax-percent-input", style: "width: 80px;", step: "0.01", min: "0", value: 0, placeholder: "%"
+                    span.ms-1 %
+                  th#expense-tax $0.00
+                  - @participants.each do |_participant|
+                    th.text-center.person-tax $0.00
+                  th
+                tr
+                  th
+                    | + Tip
+                    = f.number_field :tip_percent, class: "form-control form-control-sm d-inline-block ms-2 tip-percent-input", style: "width: 80px;", step: "0.01", min: "0", value: 0, placeholder: "%"
+                    span.ms-1 %
+                  th#expense-tip $0.00
+                  - @participants.each do |_participant|
+                    th.text-center.person-tip $0.00
+                  th
+                tr
+                  th Grand total
+                  th#expense-grand-total $0.00
+                  - @participants.each do |_participant|
+                    th.text-center.person-grand $0.00
+                  th
+          button.btn.btn-outline-secondary.btn-sm.mt-2#add-expense-item type="button" Add item
+        .modal-footer
+          button.btn.btn-secondary data-bs-dismiss="modal" type="button" Close
+          = f.submit "Done", class: "btn btn-primary"

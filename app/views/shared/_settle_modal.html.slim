@@ -1,0 +1,20 @@
+#settleModal.modal.fade aria-hidden="true" aria-labelledby="settleModalLabel" tabindex="-1"
+  .modal-dialog
+    .modal-content
+      = form_with url: settlements_path, scope: :settlement, method: :post, local: true do |f|
+        .modal-header
+          h5#settleModalLabel.modal-title Settle up
+          button.btn-close aria-label="Close" data-bs-dismiss="modal" type="button"
+        .modal-body
+          .mb-3
+            = f.label :payee_id, "Friend", class: "form-label"
+            = f.collection_select :payee_id, @friends, :id, :display_name, { prompt: "Select a friend", selected: @person&.id }, class: "form-select", required: true
+          .mb-3
+            = f.label :amount, "Amount", class: "form-label"
+            = f.number_field :amount, class: "form-control", step: "0.01", min: "0.01", required: true, placeholder: "0.00"
+          .mb-3
+            = f.label :notes, "Notes (optional)", class: "form-label"
+            = f.text_area :notes, class: "form-control", rows: 2
+        .modal-footer
+          button.btn.btn-secondary data-bs-dismiss="modal" type="button" Close
+          = f.submit "Record payment", class: "btn btn-primary"

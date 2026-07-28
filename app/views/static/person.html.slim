@@ -1,49 +1,30 @@
 .dashboard-wrapper
   aside.side-bar-area
-    .friends-list
-      p.friends-list-header FRIENDS
-      a.friend-name anbu
-      a.friend-name barath
+    = render "shared/friends_sidebar"
   .main-area
     .top-bar
-      h1.top-bar-title Dashboard
+      h1.top-bar-title = @person.display_name
       .top-bar-actions
-        button.btn.btn-primary type="button"  Add an expense
-        button.btn.btn-secondary type="button"  Settle up
+        button.btn.btn-primary type="button" data-bs-toggle="modal" data-bs-target="#expenseModal" Add an expense
+        button.btn.btn-secondary type="button" data-bs-toggle="modal" data-bs-target="#settleModal" Settle up
+    - net = current_user.net_balance_with(@person)
+    .balances-bar
+      .balance-block
+        - if net.positive?
+          p = "#{@person.display_name} owes you"
+          p.text-success = format_money(net)
+        - elsif net.negative?
+          p = "you owe #{@person.display_name}"
+          p.text-danger = format_money(net.abs)
+        - else
+          p settled up
+          p $0.00
     .expenses-list
-      .expense-item
-        .item-lhs
-          p SEP 30
-          p Hello
-        .item-rhs
-          .you-details
-            p you paid
-            p $23.00
-          .you-details
-            p you lent anbu
-            p $11.50
-        button.remove-btn ❌
-      .expense-item
-        .item-lhs
-          p SEP 30
-          p Hello
-        .item-rhs
-          .you-details
-            p you paid
-            p $23.00
-          .you-details
-            p you lent anbu
-            p $11.50
-        button.remove-btn ❌
-      .expense-item
-        .item-lhs
-          p SEP 30
-          p Hello
-        .item-rhs
-          .you-details
-            p you paid
-            p $23.00
-          .you-details
-            p you lent anbu
-            p $11.50
-        button.remove-btn ❌
+      - if @expenses.empty?
+        p.text-muted.p-3 No expenses yet
+      - else
+        - @expenses.each do |expense|
+          = render "shared/expense_row", expense: expense, viewer: current_user, person: @person
+
+= render "shared/expense_modal"
+= render "shared/settle_modal"

@@ -13,6 +13,7 @@ gem 'sass-rails', '>= 6'
 gem 'simple_form'
 gem 'slim-rails'
 gem 'turbo-rails'
+gem 'webpacker', '5.4.3'
 
 
 group :development, :test do

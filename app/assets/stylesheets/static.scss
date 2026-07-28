@@ -197,4 +197,32 @@
   font-weight: bold;
   margin: 0;
 }
+.balances-bar .balance-block p.text-success,
+.balances-bar .balance-block p.text-danger {
+  font-weight: 600;
+}
+
+#itemized-expense-table th,
+#itemized-expense-table td {
+  vertical-align: middle;
+  font-size: 13px;
+}
+
+#itemized-expense-table .form-control-sm {
+  width: 80px;
+}
+
+.expenses-list .text-muted,
+.dashboard-detail .text-muted {
+  font-size: 14px;
+}
+
+.friends-list .friend-name.text-muted {
+  cursor: default;
+}
+
+.friends-list .friend-name.text-muted:hover {
+  background: transparent;
+}
+
 /* Custom dashboard styles ends */

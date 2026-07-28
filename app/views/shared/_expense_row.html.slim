@@ -1,0 +1,31 @@
+- payer = expense.payer
+- viewer_share = expense.participant_share_for(viewer)
+- person_share = expense.participant_share_for(person) if defined?(person) && person
+.expense-item
+  .item-lhs
+    p = expense.created_at.strftime("%b %d").upcase
+    p = expense.description
+  .item-rhs
+    - if payer.id == viewer.id
+      .you-details
+        p you paid
+        p = format_money(expense.grand_total_cents)
+      - lent_cents = expense.grand_total_cents - (viewer_share&.total_cents || 0)
+      .you-details
+        p = "you lent"
+        p = format_money(lent_cents)
+    - elsif viewer_share
+      .you-details
+        p = "#{payer.display_name} paid"
+        p = format_money(expense.grand_total_cents)
+      .you-details
+        p you owe
+        p = format_money(viewer_share.total_cents)
+    - else
+      .you-details
+        p = "#{payer.display_name} paid"
+        p = format_money(expense.grand_total_cents)
+      - if person_share
+        .you-details
+          p = "#{person.display_name}'s share"
+          p = format_money(person_share.total_cents)
