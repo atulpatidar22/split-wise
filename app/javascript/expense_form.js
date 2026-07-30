@@ -102,8 +102,8 @@ function buildItemRow(index, participants) {
 
   return `
     <tr class="expense-item-row">
-      <td><input class="form-control item-description" name="expense[items][${index}][description]" placeholder="Description" type="text"></td>
-      <td><input class="form-control item-amount" name="expense[items][${index}][amount]" placeholder="0.00" step="0.01" min="0" type="number"></td>
+      <td class="col-item"><input class="form-control item-description" name="expense[items][${index}][description]" placeholder="Description" type="text"></td>
+      <td class="col-amount"><input class="form-control item-amount" name="expense[items][${index}][amount]" placeholder="0.00" step="0.01" min="0" type="number" inputmode="decimal"></td>
       ${checkboxes}
       <td><button class="btn btn-sm btn-outline-danger remove-item-row" type="button" aria-label="Remove item">&times;</button></td>
     </tr>

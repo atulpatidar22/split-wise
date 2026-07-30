@@ -527,6 +527,7 @@
 
 #itemized-expense-table {
   margin-bottom: 0;
+  table-layout: auto;
 }
 
 #itemized-expense-table th,
@@ -547,8 +548,46 @@
   background: rgba(244, 249, 247, 0.9);
 }
 
-#itemized-expense-table .form-control-sm {
-  width: 80px;
+#itemized-expense-table th.col-item,
+#itemized-expense-table td.col-item {
+  min-width: 180px;
+}
+
+#itemized-expense-table th.col-amount,
+#itemized-expense-table td.col-amount {
+  min-width: 120px;
+  width: 120px;
+}
+
+#itemized-expense-table .item-description {
+  min-width: 160px;
+  width: 100%;
+}
+
+#itemized-expense-table .item-amount {
+  min-width: 100px;
+  width: 100%;
+  padding-right: 0.75rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide number spinners so values aren't clipped */
+#itemized-expense-table .item-amount::-webkit-outer-spin-button,
+#itemized-expense-table .item-amount::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+#itemized-expense-table .item-amount[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+#itemized-expense-table .form-control-sm.tax-percent-input,
+#itemized-expense-table .form-control-sm.tip-percent-input {
+  width: 88px;
+  min-width: 88px;
 }
 
 .table-responsive {
