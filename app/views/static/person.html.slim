@@ -8,20 +8,20 @@
         button.btn.btn-primary type="button" data-bs-toggle="modal" data-bs-target="#expenseModal" Add an expense
         button.btn.btn-secondary type="button" data-bs-toggle="modal" data-bs-target="#settleModal" Settle up
     - net = current_user.net_balance_with(@person)
-    .balances-bar
+    .balances-bar.person-net-bar
       .balance-block
         - if net.positive?
           p = "#{@person.display_name} owes you"
-          p.text-success = format_money(net)
+          p.amount-credit = format_money(net)
         - elsif net.negative?
           p = "you owe #{@person.display_name}"
-          p.text-danger = format_money(net.abs)
+          p.amount-debt = format_money(net.abs)
         - else
           p settled up
-          p $0.00
+          p.amount-neutral $0.00
     .expenses-list
       - if @expenses.empty?
-        p.text-muted.p-3 No expenses yet
+        p.empty-state.mx-3.my-3 No shared expenses with #{@person.display_name} yet.
       - else
         - @expenses.each do |expense|
           = render "shared/expense_row", expense: expense, viewer: current_user, person: @person

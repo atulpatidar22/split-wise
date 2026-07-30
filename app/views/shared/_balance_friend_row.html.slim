@@ -1,5 +1,5 @@
 .user-detail
-  img.user-img alt="profile" src="https://cdn.icon-icons.com/icons2/1378/PNG/512/avatardefault_92824.png"
+  .user-avatar aria-hidden="true" = friend.display_name.to_s.split.map { |p| p[0] }.first(2).join.upcase
   .user-info
     p = friend.display_name
-    p = amount_label
+    p class=("label-#{amount_kind}" if local_assigns[:amount_kind]) = amount_label

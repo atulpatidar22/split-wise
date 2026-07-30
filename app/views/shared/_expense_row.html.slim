@@ -11,14 +11,14 @@
         p you paid
         p = format_money(expense.grand_total_cents)
       - lent_cents = expense.grand_total_cents - (viewer_share&.total_cents || 0)
-      .you-details
-        p = "you lent"
+      .you-details.is-credit
+        p you lent
         p = format_money(lent_cents)
     - elsif viewer_share
       .you-details
         p = "#{payer.display_name} paid"
         p = format_money(expense.grand_total_cents)
-      .you-details
+      .you-details.is-debt
         p you owe
         p = format_money(viewer_share.total_cents)
     - else

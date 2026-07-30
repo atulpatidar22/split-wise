@@ -12,28 +12,33 @@
       .balances-bar
         .balance-block
           p total balance
-          p class=(@total_balance_cents.negative? ? "text-danger" : "text-success") = format_signed_money(@total_balance_cents)
+          - if @total_balance_cents.positive?
+            p.amount-credit = format_signed_money(@total_balance_cents)
+          - elsif @total_balance_cents.negative?
+            p.amount-debt = format_signed_money(@total_balance_cents)
+          - else
+            p.amount-neutral = format_signed_money(@total_balance_cents)
         .balance-block
           p you owe
-          p = format_money(@total_owing_cents)
+          p class=(@total_owing_cents.positive? ? "amount-debt" : "amount-neutral") = format_money(@total_owing_cents)
         .balance-block
           p you are owed
-          p = format_money(@total_owed_cents)
+          p class=(@total_owed_cents.positive? ? "amount-credit" : "amount-neutral") = format_money(@total_owed_cents)
       .dashboard-detail
         .detail-block
           h2.detail-title you owe
           - if @you_owe.empty?
-            p.text-muted.mt-2 No balances
+            p.empty-state All settled — you don't owe anyone.
           - else
             - @you_owe.each do |row|
-              = render "shared/balance_friend_row", friend: row[:friend], amount_label: "you owe #{format_money(row[:amount_cents])}"
+              = render "shared/balance_friend_row", friend: row[:friend], amount_label: "you owe #{format_money(row[:amount_cents])}", amount_kind: "debt"
         .detail-block
           h2.detail-title you are owed
           - if @you_are_owed.empty?
-            p.text-muted.mt-2 No balances
+            p.empty-state Nobody owes you right now.
           - else
             - @you_are_owed.each do |row|
-              = render "shared/balance_friend_row", friend: row[:friend], amount_label: "owes you #{format_money(row[:amount_cents])}"
+              = render "shared/balance_friend_row", friend: row[:friend], amount_label: "owes you #{format_money(row[:amount_cents])}", amount_kind: "credit"
 
 = render "shared/expense_modal"
 = render "shared/settle_modal"

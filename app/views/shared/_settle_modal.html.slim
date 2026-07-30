@@ -14,7 +14,7 @@
             = f.number_field :amount, class: "form-control", step: "0.01", min: "0.01", required: true, placeholder: "0.00"
           .mb-3
             = f.label :notes, "Notes (optional)", class: "form-label"
-            = f.text_area :notes, class: "form-control", rows: 2
+            = f.text_area :notes, class: "form-control", rows: 2, placeholder: "Optional note"
         .modal-footer
           button.btn.btn-secondary data-bs-dismiss="modal" type="button" Close
           = f.submit "Record payment", class: "btn btn-primary"
