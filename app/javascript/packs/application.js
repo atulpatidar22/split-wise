@@ -7,7 +7,9 @@ import jQuery from 'jquery';
 window.$ = jQuery
 window.jQuery = jQuery
 
-import 'bootstrap/dist/js/bootstrap'
+import "bootstrap/dist/css/bootstrap.min.css"
+import "jgrowl/jquery.jgrowl.min.css"
+import "bootstrap/dist/js/bootstrap"
 require("jgrowl")
 import { initExpenseForm } from "../expense_form"
 

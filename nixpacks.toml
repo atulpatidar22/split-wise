@@ -1,0 +1,20 @@
+# Railway / Nixpacks build for Rails + Webpacker
+[phases.setup]
+nixPkgs = ["nodejs_20", "yarn"]
+
+[phases.install]
+cmds = [
+  "bundle install",
+  "yarn install --frozen-lockfile"
+]
+
+[phases.build]
+cmds = [
+  "bundle exec rake assets:precompile"
+]
+
+[variables]
+NODE_OPTIONS = "--openssl-legacy-provider"
+RAILS_ENV = "production"
+RAILS_SERVE_STATIC_FILES = "true"
+RAILS_LOG_TO_STDOUT = "true"

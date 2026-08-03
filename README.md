@@ -34,6 +34,15 @@
 - Deploy your app to Heroku or any other platform.
 - Send us the link of the dpeloyed application and your PR.
 
+## Railway deploy
+- Deploy the `feature/splitwise-expenses` branch (not empty `main`).
+- Add a Postgres plugin and set:
+  - `SECRET_KEY_BASE` (e.g. `rails secret`)
+  - `RAILS_ENV=production`
+  - `RAILS_SERVE_STATIC_FILES=true`
+  - `NODE_OPTIONS=--openssl-legacy-provider`
+- `nixpacks.toml` runs `yarn install` then `assets:precompile`.
+
 
 ## Contact us
 If you need any help regarding this assignment or want to join [Commutatus](https://www.commutatus.com/), drop us an email at work@commutatus.com

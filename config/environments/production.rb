@@ -22,10 +22,17 @@ Rails.application.configure do
 
   # Disable serving static files from the `/public` folder by default since
   # Apache or NGINX already handles this.
-  config.public_file_server.enabled = ENV['RAILS_SERVE_STATIC_FILES'].present?
+  config.public_file_server.enabled = ENV['RAILS_SERVE_STATIC_FILES'].present? || ENV['RAILWAY_ENVIRONMENT'].present?
+
+  # Allow Railway (and custom) hosts in production.
+  config.hosts.clear
+  if ENV["RAILS_ALLOWED_HOSTS"].present?
+    ENV["RAILS_ALLOWED_HOSTS"].split(",").each { |host| config.hosts << host.strip }
+  end
 
   # Compress CSS using a preprocessor.
-  # config.assets.css_compressor = :sass
+  # Bootstrap 5 CSS breaks SassC compression; leave CSS uncompressed.
+  config.assets.css_compressor = nil
 
   # Do not fallback to assets pipeline if a precompiled asset is missed.
   config.assets.compile = false
