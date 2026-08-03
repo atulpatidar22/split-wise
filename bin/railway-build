@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+echo "==> Installing JS dependencies"
+yarn install --frozen-lockfile
+
+echo "==> Precompiling assets"
+export NODE_OPTIONS="${NODE_OPTIONS:---openssl-legacy-provider}"
+export RAILS_ENV="${RAILS_ENV:-production}"
+bundle exec rake assets:precompile

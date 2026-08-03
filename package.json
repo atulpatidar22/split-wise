@@ -4,6 +4,10 @@
   "engines": {
     "node": "20.x"
   },
+  "scripts": {
+    "webpack": "webpack",
+    "webpack-dev-server": "webpack-dev-server"
+  },
   "dependencies": {
     "@popperjs/core": "^2.10.1",
     "@rails/actioncable": "^6.0.0",

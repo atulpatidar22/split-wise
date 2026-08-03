@@ -13,6 +13,7 @@ cmds = [
 
 [phases.build]
 cmds = [
+  "yarn install --frozen-lockfile",
   "NODE_OPTIONS=--openssl-legacy-provider bundle exec rake assets:precompile"
 ]
 
