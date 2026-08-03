@@ -3,8 +3,16 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-echo "==> Installing JS dependencies"
-yarn install --frozen-lockfile
+if ! command -v yarn >/dev/null 2>&1; then
+  echo "==> Enabling Yarn via Corepack"
+  corepack enable
+  corepack prepare yarn@1.22.22 --activate
+fi
+
+if [ ! -d node_modules ] || [ ! -x node_modules/.bin/webpack ]; then
+  echo "==> Installing JS dependencies"
+  yarn install --frozen-lockfile
+fi
 
 echo "==> Precompiling assets"
 export NODE_OPTIONS="${NODE_OPTIONS:---openssl-legacy-provider}"

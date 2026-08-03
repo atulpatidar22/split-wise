@@ -1,20 +1,20 @@
-# Railway / Nixpacks build for Rails + Webpacker
-# Do NOT set NODE_OPTIONS globally — Node 20+/22 reject
-# --openssl-legacy-provider during `mise install` / `node -v`.
+# Railway Nixpacks config for Rails + Webpacker
+# Do not list both nodejs_* and yarn in nixPkgs — they conflict on corepack.
 
 [phases.setup]
-nixPkgs = ["nodejs_20", "yarn"]
+nixPkgs = ["nodejs_20", "libyaml"]
 
 [phases.install]
 cmds = [
+  "corepack enable",
+  "corepack prepare yarn@1.22.22 --activate",
   "bundle install",
   "yarn install --frozen-lockfile"
 ]
 
 [phases.build]
 cmds = [
-  "yarn install --frozen-lockfile",
-  "NODE_OPTIONS=--openssl-legacy-provider bundle exec rake assets:precompile"
+  "bin/railway-build"
 ]
 
 [variables]
