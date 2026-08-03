@@ -5,7 +5,7 @@ default: &default
   # Empty host uses the local Unix socket (peer auth as your OS user).
   # Override with DB_HOST / DB_USERNAME / DB_PASSWORD if you use password auth.
   host: <%= ENV.fetch("DB_HOST", "") %>
-  username: <%= ENV.fetch("DB_USERNAME", ENV["USER"]) %>
+  username: <%= ENV.fetch("DB_USERNAME", ENV.fetch("USER", "postgres")) %>
   password: <%= ENV.fetch("DB_PASSWORD", "") %>
   port: <%= ENV.fetch("DB_PORT", "5432") %>
 
@@ -19,4 +19,4 @@ test:
 
 production:
   <<: *default
-  url: <%= ENV["DATABASE_URL"] %>
+  url: <%= ENV.fetch("DATABASE_URL", "postgres://postgres:postgres@127.0.0.1:5432/splitwise_production") %>

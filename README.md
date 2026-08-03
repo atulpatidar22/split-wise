@@ -2,7 +2,7 @@
 
 ## Setup
 - Clone the repository in your local machine.
-- Copy `config/database.yml.example` to `config/database.yml` and adjust credentials.
+- `config/database.yml` is committed (uses local peer auth in development and `DATABASE_URL` in production).
 - Run `bundle install` and `yarn install`.
 - Compile packs with `NODE_OPTIONS=--openssl-legacy-provider ./bin/webpack` (needed on Node 17+).
 - Run `rails db:setup`, this will also seed data in the `User` model.
