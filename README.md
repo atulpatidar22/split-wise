@@ -36,14 +36,12 @@
 
 ## Railway deploy
 - Deploy the `feature/splitwise-expenses` branch (not empty `main`).
+- The app builds with the committed `Dockerfile` (set builder to Dockerfile in Railway).
 - Add a Postgres plugin and set:
   - `SECRET_KEY_BASE` (e.g. `rails secret`)
   - `RAILS_ENV=production`
   - `RAILS_SERVE_STATIC_FILES=true`
-- Do **not** set `NODE_OPTIONS` in the Railway dashboard — Node 22 rejects
-  `--openssl-legacy-provider` during `mise install`. It is applied only in the
-  asset precompile step via `nixpacks.toml`.
-- Runtime is pinned in `mise.toml` (`ruby 3.3.10`, `node 20.x`, `yarn 1.22`).
+- Do **not** set `NODE_OPTIONS` in Railway variables.
 
 
 ## Contact us

@@ -1,7 +1,8 @@
 [build]
-builder = "NIXPACKS"
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
 
 [deploy]
 startCommand = "bundle exec puma -C config/puma.rb"
-releaseCommand = "bundle exec rails db:migrate"
+releaseCommand = "bundle exec rails db:prepare"
 restartPolicyType = "ON_FAILURE"
