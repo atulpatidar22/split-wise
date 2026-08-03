@@ -1,4 +1,7 @@
 # Railway / Nixpacks build for Rails + Webpacker
+# Do NOT set NODE_OPTIONS globally — Node 20+/22 reject
+# --openssl-legacy-provider during `mise install` / `node -v`.
+
 [phases.setup]
 nixPkgs = ["nodejs_20", "yarn"]
 
@@ -10,11 +13,10 @@ cmds = [
 
 [phases.build]
 cmds = [
-  "bundle exec rake assets:precompile"
+  "NODE_OPTIONS=--openssl-legacy-provider bundle exec rake assets:precompile"
 ]
 
 [variables]
-NODE_OPTIONS = "--openssl-legacy-provider"
 RAILS_ENV = "production"
 RAILS_SERVE_STATIC_FILES = "true"
 RAILS_LOG_TO_STDOUT = "true"
