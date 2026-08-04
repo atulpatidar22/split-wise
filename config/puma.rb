@@ -14,7 +14,8 @@ threads min_threads_count, max_threads_count
 worker_timeout 3600 if ENV.fetch("RAILS_ENV", "development") == "development"
 
 # Bind explicitly so Railway's edge proxy can reach the process.
-bind "tcp://0.0.0.0:#{ENV.fetch('PORT', '3000')}"
+# Prefer CLI `-b` from the entrypoint; this is the config fallback.
+bind "tcp://0.0.0.0:#{ENV.fetch('PORT', '8080')}"
 
 # Specifies the `environment` that Puma will run in.
 #

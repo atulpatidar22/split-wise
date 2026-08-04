@@ -18,11 +18,14 @@ RUN apt-get update -qq \
 
 WORKDIR /app
 
+# Railway injects PORT at runtime (often 8080). Keep EXPOSE aligned so the
+# public domain target port matches what Puma binds.
 ENV RAILS_ENV=production \
     RACK_ENV=production \
     NODE_ENV=production \
     RAILS_SERVE_STATIC_FILES=true \
     RAILS_LOG_TO_STDOUT=true \
+    PORT=8080 \
     BUNDLE_DEPLOYMENT=1 \
     BUNDLE_WITHOUT="development:test"
 
@@ -46,6 +49,6 @@ RUN SECRET_KEY_BASE=precompile_placeholder \
     bundle exec rake assets:precompile \
   && yarn cache clean
 
-EXPOSE 3000
+EXPOSE 8080
 
 ENTRYPOINT ["bin/docker-entrypoint"]

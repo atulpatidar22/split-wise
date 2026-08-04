@@ -21,5 +21,8 @@ bundle exec rails db:migrate
 echo "==> Seeding database"
 bundle exec rails db:seed
 
-echo "==> Starting Puma on PORT=${PORT:-3000}"
+PORT="${PORT:-8080}"
+export PORT
+echo "==> Starting Puma on 0.0.0.0:${PORT}"
+echo "==> Railway Settings → Networking target port must be ${PORT}"
 exec bundle exec puma -C config/puma.rb

@@ -42,6 +42,9 @@
   - `RAILS_ENV=production`
   - `RAILS_SERVE_STATIC_FILES=true`
 - Do **not** set `NODE_OPTIONS` in Railway variables.
+- **Public networking port:** under the web service → Settings → Networking, set the
+  domain target port to the same value Puma logs (usually `8080`). A mismatch
+  (e.g. domain → `3000` while Puma listens on `8080`) causes `Application failed to respond` / 502.
 
 
 ## Contact us
