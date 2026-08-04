@@ -15,8 +15,11 @@ if [ -z "${SECRET_KEY_BASE:-}" ]; then
   exit 1
 fi
 
-echo "==> Preparing database"
-bundle exec rails db:prepare
+echo "==> Migrating database"
+bundle exec rails db:migrate
+
+echo "==> Seeding database"
+bundle exec rails db:seed
 
 echo "==> Starting Puma on PORT=${PORT:-3000}"
 exec bundle exec puma -C config/puma.rb
