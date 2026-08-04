@@ -21,8 +21,13 @@ port ENV.fetch("PORT") { 3000 }
 #
 environment ENV.fetch("RAILS_ENV") { "development" }
 
-# Specifies the `pidfile` that Puma will use.
-pidfile ENV.fetch("PIDFILE") { "tmp/pids/server.pid" }
+# Pidfiles are optional in containers (PID 1). Only write one when explicitly set,
+# or when the default directory already exists locally.
+if !(pid = ENV["PIDFILE"]).to_s.empty?
+  pidfile pid
+elsif Dir.exist?("tmp/pids")
+  pidfile "tmp/pids/server.pid"
+end
 
 # Specifies the number of `workers` to boot in clustered mode.
 # Workers are forked web server processes. If using threads and workers together

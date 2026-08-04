@@ -35,6 +35,8 @@ RUN yarn install --frozen-lockfile
 
 COPY . .
 
+RUN mkdir -p tmp/pids tmp/cache tmp/sockets log storage
+
 # Dummy key is only for build-time asset compilation; Railway injects the real
 # SECRET_KEY_BASE / DATABASE_URL at runtime.
 RUN SECRET_KEY_BASE=precompile_placeholder \
