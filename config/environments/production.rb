@@ -24,14 +24,16 @@ Rails.application.configure do
   # Apache or NGINX already handles this.
   config.public_file_server.enabled = ENV['RAILS_SERVE_STATIC_FILES'].present? || ENV['RAILWAY_ENVIRONMENT'].present?
 
-  # Allow Railway public domains (and optional extras) in production.
+  # Railway terminates TLS and routes via multiple Host headers; allow all hosts
+  # in this environment. Re-enable allowlisting later via RAILS_ALLOWED_HOSTS if needed.
   config.hosts.clear
-  config.hosts << /.*\.up\.railway\.app/
-  config.hosts << /.*\.railway\.app/
   if ENV["RAILS_ALLOWED_HOSTS"].present?
     ENV["RAILS_ALLOWED_HOSTS"].split(",").each { |host| config.hosts << host.strip }
   end
-  config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
+
+  # Trust Railway's reverse proxy so redirects/cookies use https correctly.
+  # Keep force_ssl off: Railway healthchecks hit /up over internal HTTP.
+  config.assume_ssl = true
 
   # Avoid Active Storage variant warning in production (no image uploads required).
   config.active_storage.variant_processor = :disabled
