@@ -24,11 +24,17 @@ Rails.application.configure do
   # Apache or NGINX already handles this.
   config.public_file_server.enabled = ENV['RAILS_SERVE_STATIC_FILES'].present? || ENV['RAILWAY_ENVIRONMENT'].present?
 
-  # Allow Railway (and custom) hosts in production.
+  # Allow Railway public domains (and optional extras) in production.
   config.hosts.clear
+  config.hosts << /.*\.up\.railway\.app/
+  config.hosts << /.*\.railway\.app/
   if ENV["RAILS_ALLOWED_HOSTS"].present?
     ENV["RAILS_ALLOWED_HOSTS"].split(",").each { |host| config.hosts << host.strip }
   end
+  config.host_authorization = { exclude: ->(request) { request.path == "/up" } }
+
+  # Avoid Active Storage variant warning in production (no image uploads required).
+  config.active_storage.variant_processor = :disabled
 
   # Compress CSS using a preprocessor.
   # Bootstrap 5 CSS breaks SassC compression; leave CSS uncompressed.

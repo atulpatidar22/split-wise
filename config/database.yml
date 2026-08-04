@@ -18,7 +18,8 @@ test:
   database: splitwise_test
 
 production:
-  <<: *default
-  # Railway/Heroku inject DATABASE_URL. Fallback lets assets:precompile boot
-  # during image build before the runtime DB URL is always present.
-  url: <%= ENV.fetch("DATABASE_URL", "postgres://postgres:postgres@127.0.0.1:5432/splitwise_production") %>
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  # Railway injects DATABASE_URL when Postgres is linked to this service.
+  url: <%= ENV.fetch("DATABASE_URL") %>

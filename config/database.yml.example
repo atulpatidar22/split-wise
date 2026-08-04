@@ -2,8 +2,6 @@ default: &default
   adapter: postgresql
   encoding: unicode
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
-  # Empty host uses the local Unix socket (peer auth as your OS user).
-  # Override with DB_HOST / DB_USERNAME / DB_PASSWORD if you use password auth.
   host: <%= ENV.fetch("DB_HOST", "") %>
   username: <%= ENV.fetch("DB_USERNAME", ENV.fetch("USER", "postgres")) %>
   password: <%= ENV.fetch("DB_PASSWORD", "") %>
@@ -18,5 +16,7 @@ test:
   database: splitwise_test
 
 production:
-  <<: *default
-  url: <%= ENV.fetch("DATABASE_URL", "postgres://postgres:postgres@127.0.0.1:5432/splitwise_production") %>
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  url: <%= ENV.fetch("DATABASE_URL") %>

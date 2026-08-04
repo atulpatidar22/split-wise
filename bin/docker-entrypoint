@@ -1,0 +1,22 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+cd /app
+
+mkdir -p tmp/pids tmp/cache tmp/sockets log storage
+
+if [ -z "${DATABASE_URL:-}" ]; then
+  echo "ERROR: DATABASE_URL is not set. Link a Postgres service to this Railway app."
+  exit 1
+fi
+
+if [ -z "${SECRET_KEY_BASE:-}" ]; then
+  echo "ERROR: SECRET_KEY_BASE is not set. Add it in Railway Variables."
+  exit 1
+fi
+
+echo "==> Preparing database"
+bundle exec rails db:prepare
+
+echo "==> Starting Puma on PORT=${PORT:-3000}"
+exec bundle exec puma -C config/puma.rb
